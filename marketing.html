@@ -5,138 +5,238 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Recup Station · Marketing Kit</title>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/recup.css">
 <style>
-  :root { --cy: #00e1ec; --ink: #e8f0f5; --mut: #7d8e99; --bg0: #05080b; --line: #1c2833;
-          --disp: 'Barlow Condensed', 'Arial Narrow', sans-serif; --mn: 'IBM Plex Mono', Menlo, monospace; --sn: 'IBM Plex Sans', -apple-system, sans-serif; }
-  body { font-family: var(--sn); padding: 24px 16px 60px; }
-  .page { max-width: 1100px; margin: 0 auto; }
-  .intro h1 { font: 800 40px var(--disp); text-transform: uppercase; margin: 0; letter-spacing: .02em; }
-  .intro p { color: var(--mut); max-width: 70ch; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-top: 20px; }
+  /* ---------- palettes (frame colours) ---------- */
+  :root, :root[data-palette="recup"] {
+    --f-bg: #FAF8F3; --f-ink: #141414; --f-accent: #DB6F38; --f-muted: #6F675E; --f-line: #E6DED2;
+    --f-band: #DB6F38; --f-band-ink: #FFFFFF; --f-panel: #FFFFFF; --f-sub: #3B3631; --f-glow: rgba(219,111,56,0);
+    --page-bg: #F1ECE3; --page-ink: #141414; --page-muted: #6F675E; --page-panel: #FFFFFF; --page-line: #E2D9CC; --page-accent: #C45F2C;
+  }
+  :root[data-palette="daylight"] {
+    --f-bg: #F1EEE6; --f-ink: #20211D; --f-accent: #C1592E; --f-muted: #7A766A; --f-line: #DEDACD;
+    --f-band: #20211D; --f-band-ink: #F1EEE6; --f-panel: #FFFFFF; --f-sub: #3A3A33; --f-glow: rgba(193,89,46,0);
+    --page-bg: #E9E5DB; --page-ink: #20211D; --page-muted: #7A766A; --page-panel: #FFFFFF; --page-line: #DEDACD; --page-accent: #A84B24;
+  }
+  :root[data-palette="terminal"] {
+    --f-bg: #05080B; --f-ink: #E8F0F5; --f-accent: #00E1EC; --f-muted: #7D8E99; --f-line: #1C2833;
+    --f-band: #0B1218; --f-band-ink: #00E1EC; --f-panel: #0E141B; --f-sub: #B9C7CF; --f-glow: rgba(0,225,236,.2);
+    --page-bg: #05070A; --page-ink: #E6EDF3; --page-muted: #8B949E; --page-panel: #0D1117; --page-line: #30363D; --page-accent: #00E1EC;
+  }
+  :root { --disp: 'Barlow Condensed', 'Arial Narrow', sans-serif; --mn: 'IBM Plex Mono', Menlo, monospace; --sn: 'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page-bg); color: var(--page-ink); font-family: var(--sn); padding-inline: 16px; padding-block: 24px 60px; }
+  .page { max-width: 1160px; margin: 0 auto; }
+  .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .eyebrow { font: 600 11px var(--mn); letter-spacing: .14em; text-transform: uppercase; color: var(--page-accent); }
+  .intro h1 { font: 800 44px/1 var(--disp); text-transform: uppercase; margin: 6px 0 8px; letter-spacing: .01em; }
+  .intro p { color: var(--page-muted); max-width: 64ch; margin: 0; line-height: 1.55; }
+  .switch { display: flex; gap: 6px; flex-wrap: wrap; }
+  .switch button { font: 600 11px var(--mn); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--page-line); background: var(--page-panel); color: var(--page-ink); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .switch button[aria-pressed="true"] { border-color: var(--page-accent); box-shadow: 0 0 0 1px var(--page-accent) inset; }
+  .switch i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-top: 24px; }
   .item { display: grid; gap: 8px; align-content: start; }
-  .item .meta { font: 600 11px var(--mn); letter-spacing: .1em; color: var(--mut); text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; }
-  .item a.dl { color: var(--cy); text-decoration: none; }
-  .item .cap { font-size: 13px; color: var(--mut); line-height: 1.5; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
-  .item .cap b { color: var(--ink); }
-  .viewport { width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; position: relative; }
+  .item .meta { font: 600 11px var(--mn); letter-spacing: .1em; color: var(--page-muted); text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; }
+  .item a.dl { color: var(--page-accent); text-decoration: none; }
+  .item .cap { font-size: 13px; color: var(--page-muted); line-height: 1.55; background: var(--page-panel); border: 1px solid var(--page-line); border-radius: 8px; padding: 10px 12px; }
+  .item .cap b { color: var(--page-ink); }
+  .viewport { width: 100%; overflow: hidden; border-radius: 8px; position: relative; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
   .viewport > .frame { transform-origin: top left; position: absolute; top: 0; left: 0; }
 
   /* ---------- frames (native pixel sizes) ---------- */
-  .frame { background: var(--bg0); color: var(--ink); overflow: hidden; position: relative; display: flex; flex-direction: column; padding: 90px 84px; box-sizing: border-box; }
-  .frame.story { width: 1080px; height: 1920px; padding: 150px 90px 130px; }
+  .frame { background: var(--f-bg); color: var(--f-ink); overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .frame.story { width: 1080px; height: 1920px; }
   .frame.post { width: 1080px; height: 1350px; }
-  .frame.a3 { width: 1190px; height: 1684px; padding: 110px 100px; }
-  .frame .glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 90% 5%, rgba(0,225,236,.22), transparent 45%), radial-gradient(circle at 0% 100%, rgba(0,225,236,.08), transparent 40%); }
-  .frame .grid-bg { position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 90px 90px; mask-image: linear-gradient(180deg, rgba(0,0,0,.6), transparent 70%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.6), transparent 70%); }
-  .frame > * { position: relative; }
-  .k { font: 600 26px var(--mn); letter-spacing: .22em; color: var(--cy); text-transform: uppercase; }
-  .h { font: 800 150px/.86 var(--disp); text-transform: uppercase; letter-spacing: .005em; margin: 34px 0 0; }
-  .h .c { color: var(--cy); }
-  .sub { font: 400 38px/1.35 var(--sn); color: #b9c7cf; margin-top: 36px; max-width: 24ch; }
-  .rule { height: 4px; background: var(--cy); width: 140px; margin: 44px 0; }
+  .frame.a3 { width: 1190px; height: 1684px; }
+  .frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 92% 12%, var(--f-glow), transparent 45%); }
+  .body { flex: 1; display: flex; flex-direction: column; padding: 70px 84px 80px; position: relative; z-index: 1; }
+  .story .body { padding: 90px 90px 120px; }
+  .a3 .body { padding: 90px 100px 100px; }
+
+  .band { background: var(--f-band); color: var(--f-band-ink); padding: 54px 84px 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; position: relative; z-index: 1; }
+  .story .band { padding: 120px 90px 56px; }
+  .a3 .band { padding: 70px 100px 50px; }
+  .word { font: 800 150px/.8 var(--disp); letter-spacing: .01em; text-transform: uppercase; }
+  .story .word { font-size: 190px; } .a3 .word { font-size: 180px; }
+  .triad { font: 400 30px var(--sn); letter-spacing: .28em; margin-top: 18px; text-transform: lowercase; }
+  .triad b { font-weight: 400; opacity: .9; padding: 0 .4em; }
+  .tagline { font: 600 26px/1.3 var(--sn); letter-spacing: .2em; text-transform: uppercase; text-align: left; border-bottom: 3px solid currentColor; padding-bottom: 14px; }
+
+  .k { font: 600 30px var(--disp); letter-spacing: .14em; color: var(--f-accent); text-transform: uppercase; }
+  .h { font: 800 150px/.86 var(--disp); text-transform: uppercase; letter-spacing: .003em; margin: 18px 0 0; }
+  .h .c { color: var(--f-accent); }
+  .sub { font: 400 40px/1.35 var(--sn); color: var(--f-sub); margin-top: 34px; max-width: 26ch; }
+  .sub b { color: var(--f-ink); font-weight: 600; }
+  .rule { height: 3px; background: var(--f-accent); width: 100%; margin: 40px 0; opacity: .8; }
   .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
-  .brand { font: 800 44px var(--disp); letter-spacing: .12em; text-transform: uppercase; }
-  .brand small { display: block; font: 600 20px var(--mn); letter-spacing: .2em; color: var(--mut); margin-top: 8px; }
-  .qrbox { background: #fff; padding: 18px; border-radius: 10px; }
-  .qrbox img { display: block; width: 240px; height: 240px; image-rendering: pixelated; }
-  .qrlab { font: 600 20px var(--mn); letter-spacing: .14em; color: var(--cy); text-align: center; margin-top: 14px; }
-  .callout { font: 800 64px/1 var(--disp); text-transform: uppercase; }
-  .callout .c { color: var(--cy); }
-  .squatbox { margin-top: 60px; border: 3px dashed #2a3a47; border-radius: 16px; height: 540px; display: grid; place-items: center; text-align: center; color: var(--mut); font: 600 26px var(--mn); letter-spacing: .14em; }
-  .squatbox svg { width: 260px; height: 320px; display: block; margin: 0 auto 24px; }
-  .count { font: 800 420px/.8 var(--disp); color: var(--cy); margin-top: 20px; letter-spacing: -.02em; }
-  .menu-row { display: grid; grid-template-columns: 240px 1fr auto; gap: 30px; padding: 30px 0; border-top: 2px solid var(--line); align-items: baseline; }
-  .menu-row .p { font: 600 22px var(--mn); letter-spacing: .14em; color: var(--cy); }
-  .menu-row .n { font: 800 64px/1 var(--disp); text-transform: uppercase; }
-  .menu-row .d { font: 400 26px var(--sn); color: var(--mut); margin-top: 8px; }
-  .menu-row .pr { font: 800 60px var(--disp); color: var(--cy); }
-  .menu-row.locked { opacity: .45; }
-  .lock { font: 600 20px var(--mn); border: 2px solid var(--mut); padding: 6px 12px; border-radius: 6px; letter-spacing: .1em; color: var(--mut); }
-  .ladder { display: grid; gap: 18px; margin-top: 30px; }
-  .ladder div { display: grid; grid-template-columns: 90px 1fr; gap: 26px; align-items: center; font: 600 36px var(--sn); }
-  .ladder i { font: 800 40px var(--disp); font-style: normal; width: 90px; height: 90px; border-radius: 50%; border: 4px solid var(--cy); color: var(--cy); display: grid; place-items: center; }
-  .ladder small { display: block; font: 400 24px var(--sn); color: var(--mut); }
-  body.render { padding: 0; background: #000; }
+  .handle { font: 800 46px var(--disp); letter-spacing: .06em; text-transform: uppercase; }
+  .handle .c { color: var(--f-accent); }
+  .handle small { display: block; font: 600 22px var(--sn); letter-spacing: .14em; color: var(--f-muted); margin-top: 8px; }
+  .qrbox { background: #fff; padding: 16px; border-radius: 14px; border: 4px solid var(--f-accent); }
+  .qrbox img { display: block; width: 230px; height: 230px; image-rendering: pixelated; }
+  .qrlab { font: 800 26px var(--disp); letter-spacing: .12em; color: var(--f-accent); text-align: center; margin-top: 12px; text-transform: uppercase; }
+
+  .rmark { width: 120px; height: 120px; border-radius: 26px; background: var(--f-accent); color: #fff; display: grid; place-items: center; font: 800 96px/1 var(--disp); flex: none; }
+  .band .rmark { background: var(--f-band-ink); color: var(--f-band); }
+
+  .squatbox { margin-top: 50px; border: 4px dashed var(--f-line); border-radius: 22px; flex: 1; max-height: 640px; display: grid; place-items: center; text-align: center; color: var(--f-muted); font: 600 26px var(--sn); letter-spacing: .12em; text-transform: uppercase; }
+  .squatbox svg { width: 230px; height: 290px; display: block; margin: 0 auto 22px; }
+
+  .count { font: 800 460px/.78 var(--disp); color: var(--f-accent); letter-spacing: -.02em; margin-top: 10px; }
+
+  .menu-row { display: grid; grid-template-columns: 130px 1fr auto; gap: 34px; padding: 34px 0; border-top: 3px solid var(--f-accent); align-items: start; }
+  .menu-row:first-of-type { border-top: none; }
+  .cup { width: 120px; height: 140px; }
+  .menu-row .n { font: 800 74px/1 var(--disp); text-transform: uppercase; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .menu-row .rec { font: 800 26px var(--disp); letter-spacing: .12em; color: var(--f-accent); display: inline-flex; align-items: center; gap: 8px; }
+  .menu-row .d { font: 400 32px/1.35 var(--sn); color: var(--f-sub); margin-top: 12px; }
+  .menu-row ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .menu-row li { font: 400 30px/1.3 var(--sn); color: var(--f-sub); display: flex; gap: 16px; align-items: center; }
+  .menu-row li::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--f-accent); flex: none; }
+  .menu-row .pr { font: 800 78px/1 var(--disp); color: var(--f-accent); }
+  .soon { display: inline-block; background: var(--f-accent); color: #fff; font: 600 24px var(--mn); letter-spacing: .2em; padding: 8px 22px; transform: rotate(-3deg); border-radius: 4px; }
+
+  .tight .menu-row { padding: 22px 0; grid-template-columns: 104px 1fr auto; gap: 28px; }
+  .tight .cup { width: 100px; height: 116px; }
+  .tight .menu-row .n { font-size: 62px; }
+  .tight .menu-row .d { font-size: 28px; margin-top: 8px; }
+  .tight .menu-row .pr { font-size: 66px; }
+  .story .menu-row { padding: 20px 0; }
+  .story .icons { margin-top: 0; padding-top: 22px; }
+  .icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 3px solid var(--f-line); padding-top: 28px; margin-top: 10px; }
+  .icons div { text-align: center; font: 600 20px/1.25 var(--sn); letter-spacing: .1em; color: var(--f-muted); text-transform: uppercase; border-left: 3px solid var(--f-line); padding: 0 10px; }
+  .icons div:first-child { border-left: none; }
+  .icons svg { width: 80px; height: 80px; display: block; margin: 0 auto 10px; }
+
+  .ladder { display: grid; gap: 14px; margin-top: 30px; margin-bottom: 30px; }
+  .ladder div { display: grid; grid-template-columns: 88px 1fr; gap: 26px; align-items: center; font: 600 36px/1.15 var(--sn); }
+  .ladder i { font: 800 46px var(--disp); font-style: normal; width: 88px; height: 88px; border-radius: 50%; border: 5px solid var(--f-accent); color: var(--f-accent); display: grid; place-items: center; }
+  .ladder div.star i { background: var(--f-accent); color: #fff; }
+  .ladder small { display: block; font: 600 24px var(--disp); letter-spacing: .14em; color: var(--f-muted); margin-top: 4px; }
+
+  body.render { padding: 0; background: transparent; }
   body.render .intro, body.render .meta, body.render .cap { display: none; }
   body.render .grid { display: block; margin: 0; }
-  body.render .viewport { border: none; border-radius: 0; overflow: visible; height: auto !important; }
+  body.render .viewport { overflow: visible; height: auto !important; box-shadow: none; border-radius: 0; }
   body.render .viewport > .frame { position: static; transform: none !important; margin-bottom: 40px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="page">
   <div class="intro">
-    <div class="eyebrow">08 · MARKETING VOICE · PLAIN WORDS</div>
-    <h1>Marketing kit</h1>
-    <p>Ready-to-post Instagram images and a print poster, all in the Recup voice: authoritative, clinical, punchy, no fluff. Each QR opens The Diagnostic. Tap <b>Download PNG</b>, then post it, or print the A3 at a print shop.</p>
+    <div>
+      <div class="eyebrow">Recup Station · Marketing kit</div>
+      <h1>Measured drinks. Better runs.</h1>
+      <p>Ready-to-post Instagram images and print posters in the Recup voice. Every QR opens The Diagnostic or the check-in. Tap <b>Download PNG</b>, then post it, or send the A3 to a print shop.</p>
+    </div>
+    <div class="switch" role="group" aria-label="Palette" id="switch">
+      <button type="button" data-p="recup"><i style="background:#DB6F38"></i>Recup orange</button>
+      <button type="button" data-p="daylight"><i style="background:#C1592E"></i>Daylight</button>
+      <button type="button" data-p="terminal"><i style="background:#00E1EC"></i>Terminal</button>
+    </div>
   </div>
   <div class="grid" id="grid"></div>
 </div>
 
+<!-- shared pieces -->
+<template id="t-band">
+  <div class="band"><div><div class="word">Recup</div><div class="triad">refuel<b>·</b>repair<b>·</b>recover</div></div><div class="tagline">Measured<br>drinks<br>better<br>runs</div></div>
+</template>
+<template id="t-cup">
+  <svg class="cup" viewBox="0 0 120 140" aria-hidden="true"><path d="M22 34 L98 34 L88 132 L32 132 Z" fill="#fff" stroke="var(--f-line)" stroke-width="3"/><rect x="16" y="20" width="88" height="16" rx="6" fill="var(--f-accent)"/><rect x="28" y="8" width="64" height="14" rx="5" fill="var(--f-accent)"/><rect x="38" y="62" width="44" height="44" rx="8" fill="var(--f-accent)"/><text x="60" y="97" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="40" fill="#fff">R</text><path d="M104 20 l10 -12 M108 36 l12 -4" stroke="var(--f-accent)" stroke-width="5" stroke-linecap="round"/></svg>
+</template>
+
+<!-- 01 · Story · the hook -->
 <template id="t-hook">
   <div class="frame story" data-name="01-story-hook">
-    <div class="glow"></div><div class="grid-bg"></div>
-    <div class="k">Phase 1 · The Invisible Energy Leak</div>
-    <div class="h">If you can't<br>do this after<br>your run,<br><span class="c">your legs<br>aren't recovering.</span></div>
-    <div class="squatbox"><div><svg viewBox="0 0 130 160" fill="none" stroke="#00e1ec" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="18" r="12" fill="#00e1ec" stroke="none"/><path d="M68 32 L58 78 L92 96 L86 142"/><path d="M58 78 L18 84"/><path d="M66 44 L100 52"/><path d="M66 44 L28 58"/></svg>PISTOL / PATTERSON SQUAT<br>VIDEO GOES HERE</div></div>
-    <div class="sub" style="max-width:none;margin-bottom:40px">Find out why in 60 seconds.</div>
-    <div class="foot"><div class="brand">Recup Station<small>SCAN FOR THE DIAGNOSTIC</small></div><div><div class="qrbox" data-qr="diag"></div><div class="qrlab">60 SEC · FREE</div></div></div>
+    <slot data-band></slot>
+    <div class="body">
+      <div class="k">The invisible energy leak</div>
+      <div class="h" style="font-size:108px">If you can't do this<br>after your run,<br><span class="c">your engine<br>is leaking.</span></div>
+      <div class="squatbox"><div><svg viewBox="0 0 130 160" fill="none" stroke="var(--f-accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="18" r="12" fill="var(--f-accent)" stroke="none"/><path d="M68 32 L58 78 L92 96 L86 142"/><path d="M58 78 L18 84"/><path d="M66 44 L100 52"/><path d="M66 44 L28 58"/></svg>Patterson squat video here</div></div>
+      <div class="sub" style="max-width:none;margin-bottom:40px">You aren't recovering. You're just decaying.</div>
+      <div class="foot"><div class="handle">Scan for the<br><span class="c">60-sec diagnostic</span><small>@RECUP.STN · FREE · 10% OFF</small></div><div class="qrbox" data-qr="diag"></div></div>
+    </div>
   </div>
 </template>
 
+<!-- 02 · Post · identity -->
 <template id="t-identity">
   <div class="frame post" data-name="02-post-identity">
-    <div class="glow"></div><div class="grid-bg"></div>
-    <div class="k">Recovery for runners</div>
-    <div class="h" style="font-size:190px">Not a<br><span class="c">juice bar.</span></div>
-    <div class="rule"></div>
-    <div class="sub" style="max-width:26ch">We don't sell "health". We help your legs <b style="color:var(--ink)">hold up</b>: drinks matched to your run, poured at the finish line.</div>
-    <div class="foot"><div class="brand">Check your body. Find the weak spot.<br><span style="color:var(--cy)">Fix it.</span><small>RECUP STATION · PHB SAUJANA</small></div><div><div class="qrbox" data-qr="diag"></div></div></div>
+    <slot data-band></slot>
+    <div class="body">
+      <div class="k">Not a juice bar</div>
+      <div class="h" style="font-size:168px">Measured<br>drinks.<br><span class="c">Better runs.</span></div>
+      <div class="sub" style="max-width:30ch">Every cup is measured for what your body needs after a run. <b>Scan. Identify the leak. Calibrate your repair.</b></div>
+      <div class="foot"><div class="handle">PHB Saujana<small>EVERY SATURDAY · AFTER THE RUN</small></div><div class="qrbox" data-qr="diag"></div></div>
+    </div>
   </div>
 </template>
 
+<!-- 03 · Post · scarcity -->
 <template id="t-scarcity">
   <div class="frame post" data-name="03-post-scarcity">
-    <div class="glow"></div>
-    <div class="k">PHB Saujana · Node 001</div>
-    <div class="callout" style="margin-top:40px">Only</div>
-    <div class="count">55</div>
-    <div class="callout">Nodes for <span class="c">Saujana.</span></div>
-    <div class="sub" style="max-width:28ch">Take the 60-second check now. Your drink is saved at the booth + 10% off your first cup.</div>
-    <div class="foot"><div class="brand">Scan to lock in<small id="dateLine">OPEN DAY · SATURDAY</small></div><div><div class="qrbox" data-qr="diag"></div></div></div>
+    <slot data-band></slot>
+    <div class="body">
+      <div class="k">Saujana · this Saturday</div>
+      <div style="display:flex;align-items:flex-end;gap:36px;margin-top:10px"><div class="count">55</div><div class="h" style="font-size:120px;margin:0 0 40px">cups.<br><span class="c">That's it.</span></div></div>
+      <div class="sub" style="max-width:30ch">Do the diagnostic now and your drink is held for you at the booth, plus <b>10% off your first cup</b>.</div>
+      <div class="foot"><div class="handle">Scan to <span class="c">lock in</span><small id="dateLine">OPEN DAY · SATURDAY</small></div><div class="qrbox" data-qr="diag"></div></div>
+    </div>
   </div>
 </template>
 
-<template id="t-protocols">
-  <div class="frame post" data-name="04-post-protocols">
-    <div class="glow"></div>
-    <div class="k">The Menu</div>
-    <div class="h" style="font-size:120px;margin-bottom:36px">Fuel the<br><span class="c">repair window.</span></div>
-    <div class="menu-row locked"><div class="p">PRE-RUN</div><div><div class="n">Nitric Prime</div><div class="d">Opens the pipes · 15 min before flag-off</div></div><div class="lock">🔒 SOON</div></div>
-    <div class="menu-row"><div class="p">DURING-RUN</div><div><div class="n">The Flow</div><div class="d">Electrolyte balance · sip every 2km</div></div><div class="pr" data-price="N01"></div></div>
-    <div class="menu-row"><div class="p">POST-RUN</div><div><div class="n">The Build</div><div class="d">Protein + collagen · drink within 30 min</div></div><div class="pr" data-price="N02"></div></div>
-    <div class="foot"><div class="brand">Recup Station<small>NO LABELS. JUST WHAT WORKS.</small></div><div><div class="qrbox" data-qr="diag" style="padding:12px"></div></div></div>
+<!-- 04 · Post · the menu (from the Recup menu poster) -->
+<template id="t-menu">
+  <div class="frame post" data-name="04-post-menu">
+    <slot data-band></slot>
+    <div class="body" style="padding-top:56px">
+      <div class="k">Menu selection</div>
+      <div class="h" style="font-size:96px;margin-bottom:10px">Refuel today.<br><span class="c">Stronger tomorrow.</span></div>
+      <div data-menu="compact" class="tight"></div>
+    </div>
   </div>
 </template>
 
+<!-- 05 · Post · ascension -->
 <template id="t-ladder">
   <div class="frame post" data-name="05-post-ascension">
-    <div class="glow"></div>
-    <div class="k">The Ascension Model</div>
-    <div class="h" style="font-size:118px">From thirsty to<br><span class="c">activated.</span></div>
-    <div class="ladder" id="ladderList"></div>
-    <div class="foot"><div class="brand">Every cup moves you up<small>ASK FOR YOUR MEMBER CODE</small></div></div>
+    <slot data-band></slot>
+    <div class="body">
+      <div class="k">Every cup moves you up</div>
+      <div class="h" style="font-size:104px">From thirsty<br>to <span class="c">activated.</span></div>
+      <div class="ladder" id="ladderList"></div>
+      <div class="foot" style="margin-top:auto"><div class="handle" style="font-size:38px">Ask for your <span class="c">member code</span><small>@RECUP.STN</small></div></div>
+    </div>
   </div>
 </template>
 
+<!-- 06 · Print · A3 identity -->
 <template id="t-a3">
   <div class="frame a3" data-name="06-print-identity-A3">
-    <div class="glow"></div><div class="grid-bg"></div>
-    <div class="k" style="font-size:30px">Recup Station · Recovery for runners</div>
-    <div class="h" style="font-size:180px">Check<br>your body.<br>Find the<br>weak spot.<br><span class="c">Fix it.</span></div>
-    <div class="sub" style="font-size:42px;max-width:30ch">Not a juice bar. Drinks matched to your run. 10% off + your free Runner's Repair Manual.</div>
-    <div class="foot"><div class="brand" style="font-size:52px">PHB Saujana<small>EVERY SATURDAY · FROM FLAG-OFF</small></div><div><div class="qrbox" data-qr="stand"></div><div class="qrlab">SCAN TO CHECK IN</div></div></div>
+    <slot data-band></slot>
+    <div class="body">
+      <div class="k" style="font-size:34px">Body science · not a juice bar</div>
+      <div class="h" style="font-size:150px">Scan.<br>Identify<br>the leak.<br><span class="c">Calibrate<br>your repair.</span></div>
+      <div class="sub" style="font-size:42px;max-width:32ch">60-second runner check-in. <b>10% off your first cup</b> + your free Runner's Repair Manual.</div>
+      <div class="foot"><div class="handle" style="font-size:54px">PHB Saujana<small>EVERY SATURDAY · AFTER THE RUN</small></div><div><div class="qrbox" data-qr="stand"></div><div class="qrlab">Scan to check in</div></div></div>
+    </div>
+  </div>
+</template>
+
+<!-- 07 · Story · the full menu -->
+<template id="t-menustory">
+  <div class="frame story" data-name="07-story-menu">
+    <slot data-band></slot>
+    <div class="body" style="padding-top:70px">
+      <div class="k">Menu selection</div>
+      <div class="h" style="font-size:100px;margin-bottom:6px">Refuel today.<br><span class="c">Stronger tomorrow.</span></div>
+      <div data-menu="full"></div>
+      <div class="icons" data-icons></div>
+      <div class="foot" style="margin-top:40px"><div class="handle">Follow us<br><span class="c">@recup.stn</span><small>SCAN · 10% OFF YOUR FIRST CUP</small></div><div class="qrbox" data-qr="diag"></div></div>
+    </div>
   </div>
 </template>
 
@@ -144,29 +244,74 @@
 <script src="assets/recup-core.js"></script>
 <script>
   const C = RECUP_CONFIG;
-  const RENDER = new URLSearchParams(location.search).has('render');
+  const qs = new URLSearchParams(location.search);
+  const RENDER = qs.has('render');
   if (RENDER) document.body.classList.add('render');
+
+  /* Menu exactly as the Recup menu poster shows it. Edit here if the menu changes. */
+  const MENU = [
+    { name: 'Pre Run Boost', soon: true, desc: 'Electrolytes + Collagen' },
+    { name: 'The Flow', rec: true, price: 'RM18', desc: 'Nitric Oxide + Collagen + Electrolytes' },
+    { name: 'The Rebuild', price: 'RM12', bullets: ['Whey and Casein protein blend', 'Includes BCAAs and L-Glutamine', 'Supports rapid muscle recovery'] },
+  ];
+  const ICONS = [
+    ['Replenish<br>hydrate', '<path d="M40 8 C40 8 16 36 16 50 a24 24 0 0 0 48 0 C64 36 40 8 40 8 Z"/>'],
+    ['Support<br>recovery', '<path d="M18 62 C14 44 22 26 34 20 C40 30 50 34 60 30 C66 40 64 54 54 62 Z"/><path d="M34 20 C30 14 32 8 38 8"/>'],
+    ['Move<br>stronger', '<circle cx="50" cy="14" r="7"/><path d="M46 24 L36 46 L54 56 L50 74"/><path d="M36 46 L16 52"/><path d="M44 30 L64 36"/><path d="M8 30 H24 M4 40 H20"/>'],
+    ['Support<br>blood flow', '<path d="M40 70 C20 56 8 44 8 30 a16 16 0 0 1 32 -6 a16 16 0 0 1 32 6 C72 44 60 56 40 70 Z"/><path d="M14 40 H28 L34 30 L42 50 L48 40 H66"/>'],
+  ];
+
   const LINKS = { diag: RECUP.siteUrl('intake-ig.html') + '?utm_content=poster', stand: RECUP.siteUrl('intake-ipad.html?src=qr') };
   const ITEMS = [
-    ['t-hook', 'IG Story · 1080×1920', '<b>Caption:</b> Can\'t do this squat after your run? Your body isn\'t recovering properly. Find out why in 60 seconds. 🔗 in bio<br><b>Tip:</b> put your squat video in the dashed box in the IG editor.'],
-    ['t-identity', 'IG Post · 1080×1350', '<b>Caption:</b> Not a juice bar. We help runners recover. Check your body. Find the weak spot. Fix it. #RecupStation #PHBSaujana'],
-    ['t-scarcity', 'IG Post · 1080×1350', '<b>Caption:</b> Scarcity. Only 55 nodes available for Saujana. Scan to lock in. Tag the run club.'],
-    ['t-protocols', 'IG Post · 1080×1350', '<b>Caption:</b> During-run: The Flow. Post-run: The Build. Pre-run Nitric Prime is coming, unlocked for members on their 2nd cup.'],
+    ['t-hook', 'IG Story · 1080×1920', '<b>Caption:</b> If you can\'t do this after your run, your engine is leaking. You aren\'t recovering, you\'re just decaying. Scan for the 60-sec diagnostic. 🔗 in bio<br><b>Tip:</b> drop your Patterson squat video over the dashed box in the IG editor.'],
+    ['t-identity', 'IG Post · 1080×1350', '<b>Caption:</b> Measured drinks. Better runs. Not a juice bar: every cup is measured for what your body needs after a run. Scan. Identify the leak. Calibrate your repair. #RecupStation #PHBSaujana'],
+    ['t-scarcity', 'IG Post · 1080×1350', '<b>Caption:</b> 55 cups this Saturday. That\'s it. Do the diagnostic now and your drink is held for you at the booth, plus 10% off. Tag your run club.'],
+    ['t-menu', 'IG Post · 1080×1350', '<b>Caption:</b> Refuel today. Stronger tomorrow. The Flow (RM18) during the run, The Rebuild (RM12) after. Pre Run Boost coming soon.'],
     ['t-ladder', 'IG Post · 1080×1350', '<b>Caption:</b> Every cup moves you up. 10% → Nitric Boost → Buddy free → 20% + Activation → 25% + Member kit.'],
-    ['t-a3', 'Print · A3 poster', '<b>Use:</b> Poster B, the identity poster for the booth table. QR opens the self check-in.'],
+    ['t-menustory', 'IG Story · 1080×1920', '<b>Caption:</b> The full menu. Save this for Saturday. Follow @recup.stn.'],
+    ['t-a3', 'Print · A3 poster', '<b>Use:</b> booth table poster. The QR opens the self check-in.'],
   ];
+
+  function menuHTML(mode) {
+    const cup = document.getElementById('t-cup').innerHTML;
+    return MENU.map(m => `<div class="menu-row">${cup}<div>
+      <div class="n">${m.name}${m.rec ? '<span class="rec">★ Recommended</span>' : ''}</div>
+      ${m.soon ? '<div style="margin-top:14px"><span class="soon">Coming soon</span></div>' : ''}
+      ${m.desc ? `<div class="d">${m.desc}</div>` : ''}
+      ${m.bullets && mode === 'full' ? `<ul>${m.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+      ${m.bullets && mode !== 'full' ? `<div class="d">${m.bullets[0]}</div>` : ''}
+    </div><div class="pr">${m.price || ''}</div></div>`).join('');
+  }
+
   const grid = document.getElementById('grid');
+  const band = document.getElementById('t-band').innerHTML;
   ITEMS.forEach(([tid, label, cap]) => {
     const frag = document.getElementById(tid).content.cloneNode(true);
     const frame = frag.querySelector('.frame'); const name = frame.dataset.name;
+    frame.querySelectorAll('[data-band]').forEach(s => s.outerHTML = band);
+    frame.querySelectorAll('[data-menu]').forEach(el => el.innerHTML = menuHTML(el.dataset.menu));
+    frame.querySelectorAll('[data-icons]').forEach(el => el.innerHTML = ICONS.map(([l, p]) => `<div><svg viewBox="0 0 80 80" fill="none" stroke="var(--f-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</div>`).join(''));
     const item = document.createElement('div'); item.className = 'item';
-    item.innerHTML = `<div class="meta"><span>${label}</span><a class="dl" href="marketing/${name}.png" download>Download PNG ↓</a></div><div class="viewport"></div><div class="cap">${cap}</div>`;
+    item.innerHTML = `<div class="meta"><span>${label}</span><a class="dl" data-name="${name}" href="#" download>Download PNG ↓</a></div><div class="viewport"></div><div class="cap">${cap}</div>`;
     item.querySelector('.viewport').appendChild(frame); grid.appendChild(item);
   });
   document.querySelectorAll('[data-qr]').forEach(el => { const q = qrcode(0, 'M'); q.addData(LINKS[el.dataset.qr]); q.make(); el.innerHTML = q.createImgTag(8, 0); });
-  document.querySelectorAll('[data-price]').forEach(el => { const p = C.PROTOCOLS[el.dataset.price]; el.textContent = p.price ? 'RM' + p.price : ''; });
-  document.getElementById('ladderList').innerHTML = C.LADDER.map(r => `<div><i>${r.cup === C.LADDER.length ? '★' : r.cup}</i><span>${r.reward}<small>${r.name}</small></span></div>`).join('');
-  try { const d = new Date(C.LAUNCH_DATE); document.getElementById('dateLine').textContent = 'OPEN DAY · ' + d.toLocaleDateString('en-MY', { weekday: 'long', day: 'numeric', month: 'short' }).toUpperCase(); } catch {}
+  document.getElementById('ladderList').innerHTML = C.LADDER.map(r => `<div class="${r.cup === C.LADDER.length ? 'star' : ''}"><i>${r.cup === C.LADDER.length ? '★' : r.cup}</i><span>${r.reward}<small>${r.name}</small></span></div>`).join('');
+  try { const d = new Date(C.LAUNCH_DATE); document.getElementById('dateLine').textContent = 'PHB SAUJANA · ' + d.toLocaleDateString('en-MY', { weekday: 'long' }).toUpperCase() + 'S'; } catch {}
+
+  /* palette switch: default comes from RECUP_CONFIG.PALETTE ('recup'), ?palette= overrides */
+  const PNG_DIR = { recup: 'marketing/', daylight: 'marketing/daylight/', terminal: 'marketing/terminal/' };
+  function setPalette(p) {
+    document.documentElement.setAttribute('data-palette', p);
+    document.querySelectorAll('#switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === p)));
+    document.querySelectorAll('a.dl').forEach(a => a.href = (PNG_DIR[p] || PNG_DIR.recup) + a.dataset.name + '.png');
+    try { localStorage.setItem('recup_kit_palette', p); } catch {}
+  }
+  let start = qs.get('palette');
+  if (!start) { try { start = localStorage.getItem('recup_kit_palette'); } catch {} }
+  setPalette(start || C.PALETTE || 'recup');
+  document.querySelectorAll('#switch button').forEach(b => b.addEventListener('click', () => setPalette(b.dataset.p)));
+
   function fit() { if (RENDER) return; document.querySelectorAll('.viewport').forEach(v => { const f = v.firstElementChild; const s = v.clientWidth / f.offsetWidth; f.style.transform = `scale(${s})`; v.style.height = f.offsetHeight * s + 'px'; }); }
   addEventListener('resize', fit); document.fonts.ready.then(fit); fit();
 </script>

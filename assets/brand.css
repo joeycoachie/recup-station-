@@ -1,28 +1,58 @@
-/* RECUP.STN // client-facing brand (warm daylight palette)
+/* RECUP.STN // client-facing brand palettes
    Loaded AFTER recup.css on every page runners see: The Diagnostic, the iPad /
    QR check-in, the member card, the Repair Manual and the Story builder.
-   The God Terminal doesn't load this file, so it keeps its dark staff look. */
-:root {
+   The God Terminal doesn't load this file, so it keeps its dark staff look.
+
+   PALETTES
+   - recup     (DEFAULT) · the Recup menu poster: orange #DB6F38 on cream #FAF8F3, black ink
+   - daylight  · the earlier warm palette: rust on stone
+   Pick one in assets/recup-core.js → RECUP_CONFIG.PALETTE, or preview any page with ?palette=daylight */
+
+:root,
+:root[data-palette="recup"] {
+  --bg: #FAF8F3;          /* cream */
+  --panel: #FFFFFF;
+  --panel-2: #F4EFE7;
+  --accent: #DB6F38;      /* Recup orange */
+  --accent-rgb: 219,111,56;
+  --on-accent: #FFFFFF;
+  --text: #141414;        /* ink */
+  --text-2: #2E2A26;
+  --muted: #776E64;
+  --border: #E8E0D4;
+  --line-2: #E8E0D4;
+  --track: #EEE7DC;
+  --success: #3F7A4F;
+  --success-rgb: 63,122,79;
+  --warn: #B8860B;
+  --danger: #B3261E;
+  --btn-bg: #141414;
+  --btn-fg: #FFFFFF;
+  --shadow: 0 6px 24px rgba(20,20,20,.08);
+}
+
+:root[data-palette="daylight"] {
   --bg: #F1EEE6;          /* stone */
   --panel: #FFFFFF;
   --panel-2: #F7F4EE;
   --accent: #C1592E;      /* rust */
   --accent-rgb: 193,89,46;
   --on-accent: #FFFFFF;
-  --text: #20211D;        /* ink */
+  --text: #20211D;
   --text-2: #3A3A33;
   --muted: #7A766A;
   --border: #DEDACD;
   --line-2: #DEDACD;
   --track: #E6E1D5;
-  --success: #4F6B4C;     /* sage */
+  --success: #4F6B4C;
   --success-rgb: 79,107,76;
-  --warn: #B8860B;        /* gold */
+  --warn: #B8860B;
   --danger: #B3261E;
   --btn-bg: #20211D;
   --btn-fg: #FFFFFF;
   --shadow: 0 6px 24px rgba(32,33,29,.08);
 }
+
 body { -webkit-font-smoothing: antialiased; }
 .opt { background: var(--panel); }
 .intake .badge { background: rgba(var(--accent-rgb), .06); }

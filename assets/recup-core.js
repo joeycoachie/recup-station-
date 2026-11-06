@@ -11,6 +11,12 @@
    ===================================================================== */
 
 const RECUP_CONFIG = {
+  // 0) Look of every runner-facing page + the marketing kit.
+  //    'recup'    = DEFAULT · menu-poster orange #DB6F38 on cream, black ink
+  //    'daylight' = earlier rust-on-stone palette
+  //    Preview any page with ?palette=daylight
+  PALETTE: 'recup',
+
   // 1) Supabase project (Settings → API). The anon key is public by design:
   //    it can only add runners and open a card by its exact code.
   SUPABASE_URL: 'https://bjpekyumhgyssvmhwiyz.supabase.co',
@@ -508,3 +514,13 @@ Check your body. Find the weak spot. Fix it.`;
            claimCup, cancelClaim, loadClaims, approveClaim, rejectClaim, igDmUrl, igProfileUrl, igMessage,
            tierOf, nextTier, recommend, clearLocal, seedDemo, safeJSON, login, logout, session, GRADE, store };
 })();
+
+/* Apply the brand palette (assets/brand.css reads data-palette). ?palette= overrides for previews. */
+(function applyPalette() {
+  try {
+    const q = new URLSearchParams(location.search).get('palette');
+    const p = (q || RECUP_CONFIG.PALETTE || 'recup').toLowerCase();
+    document.documentElement.setAttribute('data-palette', p);
+  } catch (e) {}
+})();
+
