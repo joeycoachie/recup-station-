@@ -24,7 +24,7 @@ const RECUP_CONFIG = {
 
   // 2) Once hosted (Netlify / GitHub Pages), paste your site root, e.g. 'https://recupstn.netlify.app/'
   //    Used for QR codes, WhatsApp messages and the member page link.
-  SITE_URL: 'https://joeycoachie.github.io/recup-station-/',
+  SITE_URL: 'https://studio.theoperatorplaybook.com/station/',   // served from GitHub Pages via the playbook domain (27 Nov)
 
   // 3) Your Recup Station WhatsApp Business number (digits only, e.g. '60123456789').
   //    Runners who don't want to type their number can tap/scan to message you instead.
