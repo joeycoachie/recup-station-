@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Health Bar · Your check-in</title>
+<style>
+  :root { --bg:#f6f3ec; --ink:#1d2a22; --dim:#55625a; --green:#1f4d36; --gold:#c9a227; --card:#fff; --line:#e2dccd; --warn:#8a2c0a; }
+  * { box-sizing:border-box; } html,body { overflow-x:hidden; max-width:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+  main { flex:1; width:100%; max-width:600px; margin:0 auto; padding:24px 16px; }
+  .eyebrow { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#7a6a3a; }
+  h1 { font-size:26px; margin:4px 0; color:var(--green); }
+  h2 { font-size:20px; margin:0 0 4px; }
+  p.sub { margin:0 0 16px; color:var(--dim); }
+  .step { display:none; } .step.on { display:block; }
+  .opt { display:block; width:100%; max-width:100%; text-align:left; background:var(--card); border:2px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; font:inherit; color:inherit; cursor:pointer; }
+  .opt small { display:block; color:var(--dim); font-size:13px; margin-top:2px; }
+  .opt.sel { border-color:var(--green); background:#eef5f0; }
+  input.field, textarea.field { width:100%; font:inherit; font-size:16px; padding:13px 14px; border:2px solid var(--line); border-radius:12px; background:#fff; margin:6px 0 10px; }
+  .row { display:flex; gap:10px; margin-top:18px; }
+  .btn { flex:1; border:0; border-radius:12px; padding:15px; font:600 16px/1 inherit; cursor:pointer; background:var(--green); color:#fff; }
+  .btn.ghost { background:transparent; color:var(--green); border:2px solid var(--green); }
+  .bar { height:5px; background:var(--line); border-radius:3px; margin:14px 0 22px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--gold); width:0; transition:width .3s; }
+  .err { color:var(--warn); font-size:14px; min-height:20px; }
+  .agree { display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--dim); background:#fff; border-radius:12px; padding:12px 14px; margin:12px 0; }
+  .agree input { width:20px; height:20px; flex:none; margin-top:2px; }
+  .result { background:var(--green); color:#fff; border-radius:16px; padding:22px; }
+  .result .eyebrow { color:#e9c46a; } .result h2 { font-size:26px; margin:6px 0 10px; }
+  .result ul { margin:6px 0 0; padding-left:20px; } .result li { margin:4px 0; }
+  .code { font:800 34px/1 ui-monospace,Menlo,monospace; letter-spacing:3px; color:#e9c46a; margin:8px 0 4px; }
+  .note { background:#fbe3d6; color:var(--warn); border-radius:10px; padding:12px 14px; margin-top:14px; font-size:14px; }
+  .fine { color:var(--dim); font-size:13px; margin-top:16px; }
+  footer { text-align:center; padding:18px; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#4CAF50; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">RECUP.STN · at the Health Bar, DC Mall</div>
+  <h1>Your check-in</h1>
+  <p class="sub" id="welcome">Two minutes. Your answers tell us where to start, so today's drink is built around you.</p>
+  <div class="bar"><i id="prog"></i></div>
+
+  <!-- 1 · who -->
+  <section class="step on" data-step="1">
+    <h2>First, who are we making this for?</h2>
+    <input class="field" id="name" placeholder="Your name" autocomplete="off">
+    <input class="field" id="phone" placeholder="WhatsApp number (optional)" inputmode="tel" autocomplete="off">
+    <input class="field" id="area" placeholder="Area you live or work in" autocomplete="off">
+    <div class="err" id="e1"></div>
+    <div class="row"><button class="btn" data-next>Next</button></div>
+  </section>
+
+  <!-- 2 · bottleneck (the Metabolic Profile's core question) -->
+  <section class="step" data-step="2" data-multi>
+    <h2>What's holding you back right now?</h2>
+    <p class="sub">Tap all that apply.</p>
+    <button class="opt" data-k="Energy crash">Energy crash<small>High output, then a crash by 2pm</small></button>
+    <button class="opt" data-k="Metabolic stall">Body not changing<small>Training hard, but body shape isn't moving</small></button>
+    <button class="opt" data-k="Recovery gap">Slow recovery<small>Soreness that hangs around</small></button>
+    <button class="opt" data-k="Sleep debt">Poor sleep<small>Waking up tired</small></button>
+    <button class="opt" data-k="Gut friction">Stomach trouble<small>Bloating or indigestion</small></button>
+    <button class="opt" data-k="None">None of these, just visiting</button>
+    <div class="err"></div>
+    <div class="row"><button class="btn ghost" data-back>Back</button><button class="btn" data-next>Next</button></div>
+  </section>
+
+  <!-- 3 · 90-day goal -->
+  <section class="step" data-step="3">
+    <h2>In 90 days, I want to be…</h2>
+    <p class="sub">Pick one, or write your own.</p>
+    <button class="opt one" data-k="Slimmer">Slimmer</button>
+    <button class="opt one" data-k="More energetic">More energetic, all day</button>
+    <button class="opt one" data-k="Stronger">Stronger</button>
+    <button class="opt one" data-k="Sleeping better">Sleeping better</button>
+    <input class="field" id="goalOwn" placeholder="Or in your own words" autocomplete="off">
+    <div class="err"></div>
+    <div class="row"><button class="btn ghost" data-back>Back</button><button class="btn" data-next>Next</button></div>
+  </section>
+
+  <!-- 4 · safety -->
+  <section class="step" data-step="4" data-multi>
+    <h2>Any of these apply to you?</h2>
+    <p class="sub">Tap all that apply. This keeps your drink safe for you.</p>
+    <button class="opt" data-k="Pregnant or breastfeeding">Pregnant or breastfeeding</button>
+    <button class="opt" data-k="Heart condition">Heart condition</button>
+    <button class="opt" data-k="On regular medication">On regular medication</button>
+    <button class="opt" data-k="Allergy: fish">Allergic to fish or seafood</button>
+    <button class="opt" data-k="Allergy: milk">Allergic to milk</button>
+    <button class="opt" data-k="Allergy: soy">Allergic to soy</button>
+    <button class="opt" data-k="Allergy: peanut">Allergic to peanut</button>
+    <button class="opt" data-k="Allergy: oat">Allergic to oat</button>
+    <button class="opt" data-k="None">None of these</button>
+    <div class="err"></div>
+    <div class="row"><button class="btn ghost" data-back>Back</button><button class="btn" data-next>Next</button></div>
+  </section>
+
+  <!-- 5 · today -->
+  <section class="step" data-step="5">
+    <h2>What would you like today?</h2>
+    <button class="opt one" data-k="Just visiting">Just visiting<small>One drink built for me today</small></button>
+    <button class="opt one" data-k="10-Day Reset">The 10-Day Reset<small>10 days of breakfasts with us (RM180)</small></button>
+    <button class="opt one" data-k="20-Day Transformation">The 20-Day Transformation<small>The full programme (RM360)</small></button>
+    <button class="opt one" data-k="Not sure">Not sure yet<small>Talk me through it</small></button>
+    <div class="err"></div>
+    <div class="row"><button class="btn ghost" data-back>Back</button><button class="btn" data-next>Next</button></div>
+  </section>
+
+  <!-- 6 · how they found us (+ the host's own question when the link carries ?ask=) -->
+  <section class="step" data-step="6">
+    <h2>How did you find the Health Bar?</h2>
+    <button class="opt one" data-k="Walk-in or social media">Walked in, or saw us online</button>
+    <button class="opt one" data-k="Friend" data-name>A friend</button>
+    <button class="opt one" data-k="Coach" data-name>One of our coaches</button>
+    <button class="opt one" data-k="Partner" data-name>A studio or partner</button>
+    <input class="field" id="refName" placeholder="Their name (optional)" autocomplete="off" style="display:none">
+    <div id="askBox" style="display:none">
+      <h2 style="margin-top:18px" id="askQ"></h2>
+      <textarea class="field" id="askA" rows="2" placeholder="Your answer"></textarea>
+    </div>
+    <label class="agree"><input type="checkbox" id="agree"><span>I agree that RECUP.STN at the Health Bar keeps my answers to prepare my drink and follow up with me. This is not a medical test. I can ask for my details to be deleted at any time on WhatsApp.</span></label>
+    <div class="err" id="e6"></div>
+    <div class="row"><button class="btn ghost" data-back>Back</button><button class="btn" id="submit">See my plan</button></div>
+  </section>
+
+  <!-- 7 · result -->
+  <section class="step" data-step="7">
+    <div class="result" id="result"></div>
+    <div class="note" id="note" hidden></div>
+    <p class="fine">These are drinks and habits, not medicine. Show this screen to our team.</p>
+    <div class="row"><button class="btn ghost" id="again">Next person</button></div>
+  </section>
+</main>
+<footer>Cleared For Human Performance</footer>
+
+<script src="assets/recup-core.js"></script>
+<script>
+  // Health Bar mode: the Metabolic Profile check-in (same questions as the old Google Form, plus safety),
+  // saved to the God Terminal as a runner with campaign HEALTHBAR. Link options:
+  //   ?venue=Name      → welcome line for a hosted visit or event
+  //   ?ask=Question    → the host studio's own question (founder, 26 Nov: let each studio write the 4th question)
+  //   ?src=qr          → guest's own phone (QR stand) instead of the staff iPad
+  var qs = new URLSearchParams(location.search);
+  var venue = (qs.get('venue') || '').slice(0, 60), ask = (qs.get('ask') || '').slice(0, 160);
+  var source = qs.get('src') === 'qr' ? 'QR_STAND' : 'ROADSIDE_IPAD';
+  if (venue) document.getElementById('welcome').textContent = 'Welcome, ' + venue + ' guests. Two minutes, and today\'s drink is built around you.';
+  if (ask) { document.getElementById('askBox').style.display = 'block'; document.getElementById('askQ').textContent = ask; }
+
+  var sel = {}, step = 1, TOTAL = 7, steps = document.querySelectorAll('.step');
+  function show(n) {
+    step = n;
+    steps.forEach(function (s) { s.classList.toggle('on', +s.dataset.step === n); });
+    document.getElementById('prog').style.width = ((n - 1) / (TOTAL - 1) * 100) + '%';
+    window.scrollTo(0, 0);
+  }
+  function picked(n) { return Object.keys(sel[n] || {}); }
+  document.querySelectorAll('.opt').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sec = b.closest('.step'), n = sec.dataset.step, k = b.dataset.k;
+      sel[n] = sel[n] || {};
+      var single = b.classList.contains('one');
+      if (single || k === 'None') { sec.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('sel'); }); sel[n] = {}; }
+      else sec.querySelectorAll('[data-k="None"]').forEach(function (o) { o.classList.remove('sel'); delete sel[n].None; });
+      b.classList.toggle('sel', single || k === 'None' ? true : !b.classList.contains('sel'));
+      if (b.classList.contains('sel')) sel[n][k] = 1; else delete sel[n][k];
+      if (n === '6') document.getElementById('refName').style.display = b.hasAttribute('data-name') ? 'block' : 'none';
+    });
+  });
+  function err(sec, msg) { var e = sec.querySelector('.err'); if (e) e.textContent = msg || ''; }
+  document.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { show(step - 1); }); });
+  document.querySelectorAll('[data-next]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sec = b.closest('.step');
+      if (step === 1) {
+        if (!document.getElementById('name').value.trim()) return err(sec, 'Please add your name.');
+        var ph = document.getElementById('phone').value.replace(/\D/g, '');
+        if (ph && (ph.length < 9 || ph.length > 13)) return err(sec, 'That WhatsApp number looks short. Leave it blank if you prefer.');
+      } else if (step === 3) {
+        if (!picked(3).length && !document.getElementById('goalOwn').value.trim()) return err(sec, 'Pick one, or write your own.');
+      } else if (!picked(step).length) return err(sec, 'Please pick at least one.');
+      err(sec, ''); show(step + 1);
+    });
+  });
+
+  // What we'll look at today, per focus area. Plain words, no health claims (DECISIONS).
+  var FOCUS = {
+    'Energy crash': 'Steady energy through the afternoon: what you eat and drink before 2pm.',
+    'Metabolic stall': 'Protein and portions, so your training shows.',
+    'Recovery gap': 'Protein and fluids after you train.',
+    'Sleep debt': 'Your evening routine and when you have your last coffee.',
+    'Gut friction': 'Lighter, easier options and how fast you eat.'
+  };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  document.getElementById('submit').addEventListener('click', async function () {
+    var sec = this.closest('.step');
+    if (!picked(6).length) return err(sec, 'Please pick one.');
+    if (!document.getElementById('agree').checked) return err(sec, 'Please tick the box so we can keep your answers.');
+    err(sec, ''); this.disabled = true; this.textContent = 'Saving…';
+    var focus = picked(2).filter(function (k) { return k !== 'None'; });
+    var safety = picked(4).filter(function (k) { return k !== 'None'; });
+    var goal = document.getElementById('goalOwn').value.trim() || picked(3)[0] || '';
+    var pkg = picked(5)[0] || '', ref = picked(6)[0] || '', refName = document.getElementById('refName').value.trim();
+    var askA = document.getElementById('askA').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var notes = ['Safety: ' + (safety.join(', ') || 'none'), 'Today: ' + pkg].concat(ask && askA ? ['Q: ' + ask + ' A: ' + askA] : []).concat(venue ? ['Venue: ' + venue] : []).join(' | ');
+    var lead;
+    try {
+      lead = await RECUP.submitLead({
+        source: source, name: document.getElementById('name').value, contactMethod: phone ? 'WHATSAPP' : 'NONE', contact: phone,
+        region: document.getElementById('area').value.trim().slice(0, 60), pain: focus.join(', ') || 'None', knowledge: pkg,
+        goal: goal.slice(0, 200), referral: (ref + (refName ? ': ' + refName : '')).slice(0, 120), notes: notes.slice(0, 600), campaign: 'HEALTHBAR'
+      });
+    } catch (e) { lead = { code: '—' }; }
+    var items = focus.map(function (f) { return '<li>' + esc(FOCUS[f]) + '</li>'; }).join('') || '<li>A drink you\'ll enjoy, and a look around.</li>';
+    document.getElementById('result').innerHTML =
+      '<div class="eyebrow">Your plan for today</div><h2>' + esc(document.getElementById('name').value.trim().split(' ')[0]) + ', here\'s where we start</h2>' +
+      '<ul>' + items + '</ul>' +
+      (goal ? '<p style="margin:12px 0 0">Your 90-day goal: <b>' + esc(goal) + '</b></p>' : '') +
+      '<p style="margin:14px 0 0;font-size:13px;opacity:.85">Your member code</p><div class="code">' + esc(lead.code) + '</div>';
+    var note = document.getElementById('note');
+    note.hidden = !safety.length;
+    if (safety.length) note.textContent = 'For our team: ' + safety.join(', ') + '. Please check before preparing the drink.';
+    this.disabled = false; this.textContent = 'See my plan';
+    show(7);
+  });
+  document.getElementById('again').addEventListener('click', function () {
+    sel = {}; document.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('sel'); });
+    ['name', 'phone', 'area', 'goalOwn', 'refName', 'askA'].forEach(function (id) { document.getElementById(id).value = ''; });
+    document.getElementById('agree').checked = false; document.getElementById('refName').style.display = 'none'; show(1);
+  });
+</script>
+</body>
+</html>

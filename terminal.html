@@ -161,6 +161,7 @@
           <button class="btn-t active" data-f="ALL" onclick="setFilter('ALL')">ALL</button>
           <button class="btn-t" data-f="DIAGNOSTIC_ONLINE" onclick="setFilter('DIAGNOSTIC_ONLINE')">ONLINE</button>
           <button class="btn-t" data-f="ROADSIDE" onclick="setFilter('ROADSIDE')">ROADSIDE</button>
+          <button class="btn-t" data-f="HEALTHBAR" onclick="setFilter('HEALTHBAR')">HEALTH BAR</button>
           <button class="btn-t" data-f="RESERVED" onclick="setFilter('RESERVED')">RESERVED</button>
           <button class="btn-t" data-f="TODO" onclick="setFilter('TODO')">MANUAL TO SEND</button>
         </span>
@@ -363,7 +364,7 @@ function matches(l, q) {
 function renderFeed() {
   const q = $('search').value.trim().toLowerCase();
   const rows = LEADS.filter(l =>
-    (FILTER === 'ALL' || l.source === FILTER || (FILTER === 'ROADSIDE' && l.source !== 'DIAGNOSTIC_ONLINE')
+    (FILTER === 'ALL' || l.source === FILTER || (FILTER === 'HEALTHBAR' && l.campaign === 'HEALTHBAR') || (FILTER === 'ROADSIDE' && l.source !== 'DIAGNOSTIC_ONLINE')
       || (FILTER === 'RESERVED' && l.status === 'RESERVED' && !l.cups) || (FILTER === 'TODO' && (l.phone || l.instagram) && !l.manualSent))
     && matches(l, q));
   if (!rows.length) { $('feed').innerHTML = `<tr><td colspan="9" class="empty">No runners here yet. Open a check-in channel, or load demo data to preview.</td></tr>`; return; }

@@ -265,8 +265,9 @@ const RECUP = (() => {
       protocol: recommend({ squat, pain: raw.pain }),
       status: raw.source === 'DIAGNOSTIC_ONLINE' ? 'RESERVED' : 'CHECKED_IN',   // RESERVED -> CHECKED_IN
       cups: 0, history: '[]',
-      painFocus: '', referral: '', goal: '', wearable: '',
-      manualSent: '', campaign: raw.campaign || (raw.host ? ('host:' + raw.host).slice(0, 60) : ''), notes: '',
+      // Health Bar mode (healthbar.html) fills goal, referral and notes at check-in; the run pages leave them for later cups.
+      painFocus: '', referral: raw.referral || '', goal: raw.goal || '', wearable: '',
+      manualSent: '', campaign: raw.campaign || (raw.host ? ('host:' + raw.host).slice(0, 60) : ''), notes: raw.notes || '',
       // Consent (PDPA): which wording they agreed to, when, and whether the host studio may see their results.
       consentVersion: raw.consentVersion || '', consentAt: raw.consentAt || '', shareWithHost: !!raw.shareWithHost, host: raw.host || '',
       updatedAt: new Date().toISOString(),

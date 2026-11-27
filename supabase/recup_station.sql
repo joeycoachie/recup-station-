@@ -347,3 +347,45 @@ alter table terminal_settings enable row level security;
 drop policy if exists "staff all" on terminal_settings;
 create policy "staff all" on terminal_settings for all to authenticated
   using (recup_is_staff()) with check (recup_is_staff());
+
+-- ============================================================================
+-- 9. HEALTH BAR MODE (added 2026-11-27): healthbar.html saves the Metabolic Profile
+--    check-in as a runner row with campaign 'HEALTHBAR'. This version of create_runner
+--    also stores goal, referral and notes, which the check-in fills. Safe to re-run.
+--    Before this runs, Health Bar check-ins still save (name, contact, focus areas,
+--    area, package); only goal, referral and notes wait for it.
+-- ============================================================================
+create or replace function create_runner(p jsonb) returns json
+language plpgsql security definer set search_path = public as $$
+declare
+  v_code text := upper(coalesce(p ->> 'code', ''));
+  v_existing text;
+  a text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+begin
+  select code into v_existing from runners where id = p ->> 'id';
+  if v_existing is not null then return json_build_object('id', p ->> 'id', 'code', v_existing); end if;
+
+  if length(trim(coalesce(p ->> 'name', ''))) = 0 then raise exception 'Name required'; end if;
+  if (p ->> 'contactMethod') = 'WHATSAPP' and length(regexp_replace(coalesce(p ->> 'phone', ''), '\D', '', 'g')) not between 10 and 13 then
+    raise exception 'Invalid WhatsApp number';
+  end if;
+
+  while v_code !~ '^RS-[A-Z0-9]{4}$' or exists (select 1 from runners where code = v_code) loop
+    v_code := 'RS-' || (select string_agg(substr(a, 1 + floor(random() * length(a))::int, 1), '') from generate_series(1, 4));
+  end loop;
+
+  insert into runners (id, code, ts, source, name, contact_method, phone, instagram, region, frequency, pain,
+                       archetype, knowledge, fuel, squat, grade, protocol, status, campaign, goal, referral, notes)
+  values (p ->> 'id', v_code, coalesce((p ->> 'ts')::timestamptz, now()), p ->> 'source', left(trim(p ->> 'name'), 80),
+          coalesce(p ->> 'contactMethod', 'NONE'),
+          regexp_replace(coalesce(p ->> 'phone', ''), '\D', '', 'g'), left(coalesce(p ->> 'instagram', ''), 40),
+          coalesce(p ->> 'region', ''), coalesce(p ->> 'frequency', ''), coalesce(p ->> 'pain', ''),
+          coalesce(p ->> 'archetype', ''), coalesce(p ->> 'knowledge', ''), coalesce(p ->> 'fuel', ''),
+          coalesce(p ->> 'squat', ''), coalesce(p ->> 'grade', ''), coalesce(p ->> 'protocol', 'N02'),
+          case when p ->> 'source' = 'DIAGNOSTIC_ONLINE' then 'RESERVED' else 'CHECKED_IN' end,
+          left(coalesce(p ->> 'campaign', ''), 60),
+          left(coalesce(p ->> 'goal', ''), 200), left(coalesce(p ->> 'referral', ''), 120), left(coalesce(p ->> 'notes', ''), 600));
+  return json_build_object('id', p ->> 'id', 'code', v_code);
+end $$;
+revoke all on function create_runner(jsonb) from public;
+grant execute on function create_runner(jsonb) to anon, authenticated;

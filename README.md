@@ -5,6 +5,8 @@ index.html            HUB: start here
 intake-ig.html        PHASE 1 · "Recup Station: The Diagnostic" (IG link in bio)
 intake-ipad.html      PHASE 2 · Roadside iPad (staff mode)
 intake-ipad.html?src=qr   QR stand: same check-in on the runner's own phone
+healthbar.html        HEALTH BAR MODE: the Metabolic Profile check-in (bottleneck, 90-day goal, safety, package);
+                      saves as a runner with campaign HEALTHBAR. ?venue=Name · ?ask=Studio question · ?src=qr
 terminal.html         GOD TERMINAL dashboard
 member.html           Runner's Ascension card (5-cup ladder)
 repair-manual.html    The Runner's Repair Manual (the free PDF, as a link)
