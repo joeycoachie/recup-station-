@@ -82,13 +82,13 @@ const RECUP_CONFIG = {
   ],
 };
 
-// HEALTHBAR (internal key) = RECUP.STN HQ in public. Customer copy follows the Plain Language Mandate (SSOT artifact). Edit copy here; the runner's card and the side menu use it.
+// HEALTHBAR (internal key) = the Health Bar in public (DECISIONS 17 Nov 2026: the Health Bar is the place, RECUP.STN is what we run there). Customer copy follows the Plain Language Mandate (SSOT artifact). Edit copy here; the runner's card and the side menu use it.
 RECUP_CONFIG.HEALTHBAR = {
-  NAME: 'RECUP.STN HQ',
-  PLACE: 'RECUP.STN HQ, Bukit Damansara',
+  NAME: 'the Health Bar',
+  PLACE: 'The Health Bar, DC Mall, Damansara Heights (Mon to Sat, 8:30am to 5pm)',
   ONLINE: 'Or a video call, from anywhere',
   HEADLINE: 'Want a plan built around your body?',
-  PITCH: 'A one-on-one plan for your food, sleep and recovery. In person at RECUP.STN HQ or on a video call.',
+  PITCH: 'A one-on-one plan for your food, sleep and recovery. In person at the Health Bar in DC Mall, or on a video call.',
   CONCERNS: ['Energy', 'Sleep', 'Skin', 'Stomach / toilet', 'Mood', 'Belly fat', 'Recovery after runs', 'My health check results'],
   // Safety questions (Plain Language Mandate · exclusions). Ticked answers are added to the enquiry for staff.
   SAFETY: ['Pregnant or breastfeeding', 'Kidney disease (stage 3, 4 or 5)', 'Having chemo or radiotherapy', 'Taking blood thinners (e.g. warfarin)', 'None of these'],
@@ -98,14 +98,14 @@ RECUP_CONFIG.HEALTHBAR = {
 RECUP_CONFIG.SRANK = {
   LINE: 'Zero Energy Leaks. Checked inside and out.',
   CHASSIS: ['Movement · outside', 'You pass the squat test: knees stay over your toes, your joints hold.', 'Pass the squat test. Ask for a re-test at the Recup table.'],
-  ENGINE: ['Inside health', 'Your sleep, stomach, energy and health check results are checked at RECUP.STN HQ.', 'Book a session at RECUP.STN HQ to check your sleep, stomach, energy and health check results.'],
+  ENGINE: ['Inside health', 'Your sleep, stomach, energy and health check results are checked at the Health Bar.', 'Book a consultation at the Health Bar to check your sleep, stomach, energy and health check results.'],
 };
 
 // ABOUT (side menu on the runner's card). DRAFT copy: edit freely.
 RECUP_CONFIG.ABOUT = [
   ['Who we are', 'RECUP.STN helps runners recover. Not a juice bar. We make drinks matched to what your body needs before, during and after a run, so you bounce back faster.'],
   ['How it works', 'Check your body. Find the weak spot. Fix it. A 60-second squat test grades how your legs hold up, we save the right drink for you, and every cup unlocks a reward on your card.'],
-  ['Where to find us', 'Every Saturday at the PHB Saujana run club, from flag-off until the cups are gone. One-on-one sessions at RECUP.STN HQ in Bukit Damansara, or on a video call from anywhere.'],
+  ['Where to find us', 'RECUP.STN is based at the Health Bar, DC Mall, Damansara Heights (8:30am to 5pm). Drop by for a drink or book a one-on-one consultation there, or on a video call. Studios and events: WhatsApp +60 10-231 9893.'],
   ['Your data', 'Only used for your guide, your cups and your rewards. Never shared or sold. Want it removed? Tell us at the table or message us.'],
 ];
 
