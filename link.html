@@ -31,6 +31,11 @@
   .info p { margin:3px 0; }
   .row { display:flex; gap:10px; margin-top:10px; }
   .row a, .row button { flex:1; text-align:center; text-decoration:none; border:2px solid var(--ink); color:var(--ink); background:transparent; border-radius:12px; padding:11px 8px; font-weight:600; font-size:14px; line-height:1.2; cursor:pointer; }
+  .drink { display:flex; gap:12px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; margin:8px 0; }
+  .drink img, .drink .ph { flex:none; width:76px; height:76px; border-radius:10px; object-fit:cover; background:var(--panel-2); display:grid; place-items:center; font-size:28px; }
+  .drink b { display:block; font:800 19px/1.1 "Barlow Condensed","Arial Narrow",sans-serif; text-transform:uppercase; }
+  .drink small { display:block; color:var(--dim); font-size:13px; margin-top:2px; }
+  .drink .for { color:var(--ink); font-size:13.5px; margin-top:4px; }
   footer { text-align:center; padding:20px 16px 24px; font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
   .veil { position:fixed; inset:0; background:rgba(20,20,20,.55); display:none; align-items:flex-end; justify-content:center; padding:16px; z-index:10; }
   .veil.on { display:flex; }
@@ -62,9 +67,15 @@
     <span class="ic">📋</span><span><b>Request pricing</b><small>Drinks, sessions or an event</small></span>
   </a>
   <a class="btn" data-wa="waitlist" href="#">
-    <span class="ic">📅</span><span><b>Join the next curated session</b><small>Small groups. We'll message you the date</small></span>
+    <span class="ic">📅</span><span><b>Join the next curated session</b><small>Dates coming soon · small groups · by invite</small></span>
   </a>
   <button class="offer" id="reopen" type="button">🎁 25% off your first recovery drink</button>
+
+  <h2>The 3 drinks</h2>
+  <div class="drink"><div class="ph" aria-hidden="true">💧</div><div><b>The Flow</b><small>Light · chilled · dairy-free</small><div class="for">After a sweaty session: running, spin, HIIT.</div></div></div>
+  <div class="drink"><img src="assets/menu/the-build.jpg" alt="The Build, a chocolate peanut butter protein drink"><div><b>The Build</b><small>Protein · blended · 26 g protein</small><div class="for">After weights, strength or reformer.</div></div></div>
+  <div class="drink"><img src="assets/menu/acai-smoothie.jpg" alt="Acai berry smoothie"><div><b>Acai Berry Smoothie</b><small>Our signature · fruity · meal-style</small><div class="for">After mobility or yoga, or when you skipped a meal.</div></div></div>
+  <p class="who" style="margin:6px 0 0">All halal certified. Tell us about any allergy before we pour.</p>
 
   <h2>Find us</h2>
   <div class="info">
@@ -73,7 +84,6 @@
     <div class="row">
       <a href="https://www.google.com/maps/search/?api=1&amp;query=DC+Mall+Damansara+City+Kuala+Lumpur" target="_blank" rel="noopener">Open map</a>
       <a href="https://www.instagram.com/recup.stn/" target="_blank" rel="noopener">Instagram</a>
-      <button type="button" id="save">Save contact</button>
     </div>
   </div>
 </main>
@@ -99,8 +109,8 @@
   var tag = ' [' + src + ']';
   var MSG = {
     partner: 'Hi Joey, I\'m ___ from ___. I\'d like to talk about RECUP.STN for our (hotel / studio / office).',
-    session: 'Hi Joey, I\'d like to book a session.\n1. My goal: ___\n2. Any injury or pain: ___\n3. Best days and times: ___',
-    pricing: 'Hi Joey, could you send me pricing for (drinks / sessions / an event)?',
+    session: 'Hi Joey, I\'d like to book a session.\n1. My goal: ___\n2. Any injury or medical condition: ___\n3. How I train now, and my best days and times: ___',
+    pricing: 'Hi Joey, could you send me pricing?\nMy name: ___\nWhat it\'s for: (drinks / sessions / an event)',
     waitlist: 'Hi Joey, please add me to the waitlist for the next curated session. My name: ___'
   };
   function wa(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text + tag); }
@@ -123,14 +133,6 @@
     window.open(wa(text), '_blank', 'noopener');
   };
 
-  document.getElementById('save').onclick = function () {
-    var v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Tan;Joey;;;', 'FN:Joey Tan', 'ORG:RECUP.STN', 'TITLE:Founder · Movement coach',
-      'TEL;TYPE=CELL:+60102319893', 'URL:' + location.origin + location.pathname, 'NOTE:RECUP.STN at the Health Bar, DC Mall', 'END:VCARD'].join('\r\n');
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
-    a.download = 'Joey-Tan-RECUP.vcf';
-    document.body.appendChild(a); a.click(); a.remove();
-  };
 </script>
 </body>
 </html>
