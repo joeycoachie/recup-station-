@@ -70,7 +70,7 @@
   <a class="btn" data-wa="waitlist" href="#">
     <span class="ic">📅</span><span><b>Join the next curated session</b><small>Dates coming soon · small groups · by invite</small></span>
   </a>
-  <button class="offer" id="reopen" type="button">🎁 25% off your first recovery drink</button>
+  <button class="offer" id="reopen" type="button">🎁 10% off your first recovery drink</button>
 
   <h2>The 3 drinks</h2>
   <div class="drink"><div class="ph" aria-hidden="true">💧</div><div><b>The Flow</b><small>Light · chilled · dairy-free</small><div class="for">After a sweaty session: running, spin, HIIT.</div></div></div>
@@ -97,7 +97,7 @@
   <div class="pop">
     <button class="x" id="close" type="button" aria-label="Close">×</button>
     <div class="eyebrow">First visit</div>
-    <h3 id="popT">25% off your first recovery drink</h3>
+    <h3 id="popT">10% off your first recovery drink</h3>
     <p>Tap to claim on WhatsApp, then show the message at the counter. Valid 14 days.</p>
     <label><input type="checkbox" id="optin"><span>Send me offers on WhatsApp. I can stop them any time by replying STOP.</span></label>
     <button class="go" id="claim" type="button">Claim on WhatsApp</button>
@@ -131,7 +131,7 @@
   document.getElementById('reopen').onclick = open;
   document.getElementById('claim').onclick = function () {
     var d = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    var text = 'Hi Joey, claiming my 25% off my first drink 🙌 (claimed ' + d + ')' +
+    var text = 'Hi Joey, claiming my 10% off my first drink 🙌 (claimed ' + d + ')' +
       (document.getElementById('optin').checked ? '\nYes, send me offers on WhatsApp.' : '');
     close();
     window.open(wa(text), '_blank', 'noopener');
