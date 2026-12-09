@@ -46,7 +46,7 @@
   .pop p { margin:0 0 12px; color:#fff3ea; font-size:14px; }
   .pop label { display:flex; gap:10px; align-items:flex-start; font-size:14px; background:rgba(0,0,0,.14); border-radius:10px; padding:10px 12px; margin:0 0 12px; }
   .pop label input { width:20px; height:20px; flex:none; margin-top:1px; accent-color:#141414; }
-  .pop .go { display:block; width:100%; border:0; border-radius:12px; background:#141414; color:#fff; padding:15px; font-weight:700; font-size:16px; line-height:1; cursor:pointer; }
+  .pop .go { display:block; text-align:center; text-decoration:none; box-sizing:border-box; width:100%; border:0; border-radius:12px; background:#141414; color:#fff; padding:15px; font-weight:700; font-size:16px; line-height:1; cursor:pointer; }
   .pop .fine { font-size:12px; color:#fff3ea; margin:10px 0 0; text-align:center; }
 </style>
 </head>
@@ -100,7 +100,7 @@
     <h3 id="popT">10% off your first recovery drink</h3>
     <p>Tap to claim on WhatsApp, then show the message at the counter. Valid 14 days.</p>
     <label><input type="checkbox" id="optin"><span>Send me offers on WhatsApp. I can stop them any time by replying STOP.</span></label>
-    <button class="go" id="claim" type="button">Claim on WhatsApp</button>
+    <a class="go" id="claim" href="#" target="_blank" rel="noopener">Claim on WhatsApp</a>
     <p class="fine">One per person. Drinks only, not sessions or packages.</p>
   </div>
 </div>
@@ -129,13 +129,16 @@
   veil.addEventListener('click', function (e) { if (e.target === veil) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   document.getElementById('reopen').onclick = open;
-  document.getElementById('claim').onclick = function () {
+  // A real link, not window.open: Instagram's in-app browser blocks window.open (founder 9 Dec: button did nothing).
+  var claim = document.getElementById('claim');
+  function claimHref() {
     var d = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    var text = 'Hi Joey, claiming my 10% off my first drink 🙌 (claimed ' + d + ')' +
-      (document.getElementById('optin').checked ? '\nYes, send me offers on WhatsApp.' : '');
-    close();
-    window.open(wa(text), '_blank', 'noopener');
-  };
+    claim.href = wa('Hi Joey, claiming my 10% off my first drink 🙌 (claimed ' + d + ')' +
+      (document.getElementById('optin').checked ? '\nYes, send me offers on WhatsApp.' : ''));
+  }
+  claimHref();
+  document.getElementById('optin').addEventListener('change', claimHref);
+  claim.addEventListener('click', function () { claimHref(); setTimeout(close, 300); });
 
 </script>
 </body>
